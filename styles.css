@@ -1,0 +1,247 @@
+:root {
+  --slate: #809AB0;
+  --mist: #C3D3DD;
+  --ice: #E9F0F5;
+  --white: #FEFEFE;
+  --sand: #EFE5E1;
+  --peach: #FFC8AF;
+  --orange: #FF8E56;
+  /* darker shade of --slate, for readable text */
+  --ink: #2F3E4E;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+/* Nav bar: white, to match the logo file */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 0.6rem 1.25rem;
+  background: #fff;
+  border-bottom: 1px solid var(--mist);
+}
+
+.nav h1 { line-height: 0; }
+.nav-logo img { height: 44px; width: auto; }
+.nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.nav ul a { font-weight: 600; text-decoration: none; }
+.nav ul a:hover { text-decoration: underline; text-decoration-color: var(--orange); }
+
+/* keeps jumped-to sections clear of the nav bar */
+.section { scroll-margin-top: 68px; }
+
+/* Typing titles: letters keep their space while hidden, so nothing jumps */
+.ch { position: relative; visibility: hidden; }
+.ch.on { visibility: visible; }
+
+.ch.cursor::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 2px;
+  background: currentColor;
+  animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.section { padding: clamp(3.5rem, 8vw, 6rem) 1.25rem; }
+.tint-blue { background: var(--ice); }
+.tint-sand { background: var(--sand); }
+
+.wrap { max-width: 1000px; margin: 0 auto; }
+.wrap.narrow { max-width: 780px; }
+
+h2 {
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 5px;
+  margin: 0.9rem auto 0;
+  background: var(--orange);
+}
+
+h3 { font-size: 1.6rem; }
+
+/* Empowerment */
+.team { border-radius: 20px; margin-bottom: 2rem; }
+.lead { font-size: 1.15rem; text-align: center; }
+
+/* Timeline */
+.timeline { list-style: none; counter-reset: step; }
+
+.timeline li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 2rem 3.5rem;
+  min-height: 3rem;
+  font-size: 1.075rem;
+}
+
+.timeline li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--orange);
+  font-weight: 700;
+}
+
+.timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1.375rem - 2px);
+  top: 2.75rem;
+  bottom: 0;
+  width: 4px;
+  background: var(--peach);
+}
+
+.timeline li:last-child { padding-bottom: 0; }
+
+.reveal { overflow: hidden; }
+.reveal p { padding-left: 0.75rem; }
+
+.animate .reveal p {
+  opacity: 0;
+  transform: translateX(-100%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+
+.animate .is-visible .reveal p { opacity: 1; transform: none; }
+
+/* Xuemi */
+.xuemi-title {
+  margin-bottom: 3rem;
+  font-size: clamp(3rem, 12vw, 6rem);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  white-space: nowrap;
+}
+
+.xuemi-title::after { display: none; }
+
+/* 霸 and 籍 lift away while 学 and 秘 slide together */
+.fold {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  max-width: 1.1em;
+  transition: max-width 0.8s ease 0.25s, opacity 0.45s ease, transform 0.6s ease;
+}
+
+.xuemi-title.is-short .fold {
+  max-width: 0;
+  opacity: 0;
+  transform: translateY(-0.6em) scale(0.4);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(140px, 240px) 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.app-icon { border-radius: 22.5%; box-shadow: 0 14px 30px rgb(47 62 78 / 0.18); }
+
+.downloads { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+.button {
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover { background: var(--peach); }
+
+.screens {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.75rem, 3vw, 2rem);
+  max-width: 720px;
+  margin: 3.5rem auto 0;
+}
+
+.screens li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 9 / 19;
+  border: 2px dashed var(--slate);
+  border-radius: 24px;
+  background: var(--white);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Reviews */
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+
+.review {
+  padding: 1.75rem;
+  border: 2px dashed var(--slate);
+  border-radius: 18px;
+  background: var(--ice);
+}
+
+.review figcaption { margin-top: 1rem; font-weight: 700; }
+
+/* Contact */
+.contacts { list-style: none; text-align: center; font-size: 1.125rem; }
+.contacts li { margin-bottom: 0.75rem; }
+.contacts span { font-weight: 700; margin-right: 0.5rem; }
+
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--orange); text-decoration-thickness: 3px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .nav { justify-content: flex-start; }
+  .nav h1 { line-height: 0; }
+.nav-logo img { height: 34px; }
+  .nav ul { width: 100%; justify-content: space-between; gap: 0.25rem 0.5rem; font-size: 0.82rem; }
+  .section { scroll-margin-top: 84px; }
+  .app { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .app-icon { width: 160px; }
+  .downloads { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fold { transition: none; }
+}
